@@ -89,6 +89,10 @@ Instance::DeletePartition(Partition &partition) noexcept
 		assert(i != partitions.end());
 
 		if (&*i == &partition) {
+			if (partition.state_file) {
+				partition.state_file->Write();
+				partition.state_file.reset();
+			}
 			partitions.erase(i);
 			break;
 		}

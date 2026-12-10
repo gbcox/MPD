@@ -340,7 +340,21 @@ The following options are available in ``partition`` blocks:
      - Description
    * - **name**
      - The name of the partition.
+   * - **output**
+     - Optional name of one configured audio output to assign to this partition
+       during startup. An output may be assigned to only one partition.
 
+When ``state_file`` is enabled, each configured non-default partition has a
+separate state file in the same directory, named by appending ``state`` to the
+partition name (for example, ``yuletidestate``). Partition names must contain
+only ASCII letters, digits, underscores and hyphens. The name must not produce
+the default state file's name. These files are retained when partitions are
+removed from the configuration; administrators may remove them manually.
+Runtime-created partitions and runtime output assignments are not restored.
+
+On the first start with an assigned output, its enabled state comes from the
+output configuration, because any old default state file no longer applies to
+that output. The new partition's saved output state applies on later starts.
 
 Configuring neighbor plugins
 ----------------------------

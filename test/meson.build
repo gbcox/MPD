@@ -723,3 +723,9 @@ if alsa_dep.found()
 endif
 
 subdir('fs')
+
+if host_machine.system() != 'windows'
+  python3 = find_program('python3')
+  test('configured-partition-state', python3,
+       args: [files('test_configured_partition_state.py'), mpd], timeout: 60)
+endif

@@ -146,7 +146,9 @@ File Settings
    This specifies if a state file is used and where it is located. The state of
    mpd will be saved to this file when mpd is terminated by a TERM signal or by
    the :program:`kill` command. When mpd is restarted, it will read the state file and
-   restore the state of mpd (including the playlist).
+   restore the state of mpd (including the playlist). Configured non-default
+   partitions use separate files in the same directory, named by appending
+   ``state`` to the partition name. These files are not automatically removed.
 
 .. confval:: follow_outside_symlinks
    :type: ``yes`` or ``no``
